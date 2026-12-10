@@ -15,6 +15,7 @@ This is a standalone project. It does not connect to the internet, require an ac
 - Save, load, and delete named local preference profiles.\n- Reset to defaults.
 - Import/export settings as JSON.
 - Automated unit tests for settings validation, persistence, and profile management.
+- Windows executable packaging workflow; the built EXE is published as a short-lived GitHub Actions artifact.
 
 ## Requirements
 
@@ -34,6 +35,19 @@ Or:
 ```powershell
 python -m local_companion
 ```
+
+## Build a Windows executable
+
+The Windows Build workflow creates `RRLocalCompanion.exe` on pull requests and pushes to the project branch. Open the workflow run in GitHub Actions and download the `RRLocalCompanion-Windows` artifact. The artifact is retained for 7 days.
+
+To build locally on Windows:
+
+```powershell
+python -m pip install -r requirements-build.txt
+python -m PyInstaller --noconfirm --clean --windowed --onefile --name RRLocalCompanion --paths . launcher.py
+```
+
+The executable is written to `dist\\RRLocalCompanion.exe`.
 
 ## Test
 
