@@ -28,9 +28,9 @@ class SettingsStore:
         language = data.get("language", DEFAULT_SETTINGS["language"])
         compact = data.get("compact_mode", DEFAULT_SETTINGS["compact_mode"])
         notifications = data.get("notifications", DEFAULT_SETTINGS["notifications"])
-        if theme not in {"system", "light", "dark"}:
+        if not isinstance(theme, str) or theme not in {"system", "light", "dark"}:
             raise ValueError("theme must be system, light, or dark")
-        if language not in {"en", "ar"}:
+        if not isinstance(language, str) or language not in {"en", "ar"}:
             raise ValueError("language must be en or ar")
         if not isinstance(compact, bool) or not isinstance(notifications, bool):
             raise ValueError("compact_mode and notifications must be booleans")
