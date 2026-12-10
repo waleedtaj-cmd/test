@@ -6,6 +6,7 @@ from tkinter import filedialog, messagebox, ttk
 from typing import Any
 
 from .settings_store import DEFAULT_SETTINGS, SettingsStore
+from .profile_store import ProfileStore
 
 TEXT = {
     "en": {
@@ -17,6 +18,7 @@ TEXT = {
         "reset": "Reset defaults", "import": "Import", "export": "Export",
         "saved": "Settings saved locally.", "reset_done": "Default settings restored.",
         "about": "Offline app • No account • No network connection",
+        "profiles": "Profiles", "profile_name": "Profile name", "save_profile": "Save profile", "load_profile": "Load selected", "delete_profile": "Delete selected", "profile_saved": "Profile saved locally.", "profile_loaded": "Profile loaded.", "profile_deleted": "Profile deleted.",
     },
     "ar": {
         "title": "رفيق سطح المكتب المحلي", "subtitle": "إعداداتك محفوظة على هذا الجهاز.",
@@ -27,6 +29,7 @@ TEXT = {
         "reset": "استعادة الافتراضي", "import": "استيراد", "export": "تصدير",
         "saved": "تم حفظ الإعدادات محلياً.", "reset_done": "تمت استعادة الإعدادات الافتراضية.",
         "about": "تطبيق محلي • بدون حساب • بدون اتصال بالإنترنت",
+        "profiles": "الملفات الشخصية", "profile_name": "اسم الملف الشخصي", "save_profile": "حفظ الملف", "load_profile": "تحميل المحدد", "delete_profile": "حذف المحدد", "profile_saved": "تم حفظ الملف محلياً.", "profile_loaded": "تم تحميل الملف.", "profile_deleted": "تم حذف الملف.",
     },
 }
 
@@ -35,6 +38,7 @@ class CompanionApp:
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
         self.store = SettingsStore()
+        self.profile_store = ProfileStore(self.store.path.parent / "profiles.json")
         self.settings = self.store.load()
         self.root.geometry("620x500")
         self.root.minsize(520, 440)
@@ -78,6 +82,23 @@ class CompanionApp:
         self.notifications_check = ttk.Checkbutton(self.container, variable=self.notifications_var)
         self.notifications_check.pack(anchor="w", pady=4)
 
+        self.profiles_label = ttk.Label(self.container, font=("Segoe UI", 11, "bold"))
+        self.profiles_label.pack(anchor="w", pady=(18, 6))
+        profile_row = ttk.Frame(self.container)
+        profile_row.pack(fill="x")
+        self.profile_name_var = tk.StringVar()
+        self.profile_name_entry = ttk.Entry(profile_row, textvariable=self.profile_name_var, width=18)
+        self.profile_name_entry.pack(side="left")
+        self.profile_box = ttk.Combobox(profile_row, state="readonly", width=18)
+        self.profile_box.pack(side="left", padx=8)
+        self.save_profile_button = ttk.Button(profile_row, command=self._save_profile)
+        self.save_profile_button.pack(side="left")
+        self.load_profile_button = ttk.Button(profile_row, command=self._load_profile)
+        self.load_profile_button.pack(side="left", padx=6)
+        self.delete_profile_button = ttk.Button(profile_row, command=self._delete_profile)
+        self.delete_profile_button.pack(side="left")
+        self._refresh_profiles()
+
         actions = ttk.Frame(self.container)
         actions.pack(fill="x", pady=(26, 12))
         self.save_button = ttk.Button(actions, command=self._save)
@@ -109,6 +130,10 @@ class CompanionApp:
         self.import_button.configure(text=t["import"])
         self.export_button.configure(text=t["export"])
         self.footer.configure(text=t["about"])
+        self.profiles_label.configure(text=t["profiles"])
+        self.save_profile_button.configure(text=t["save_profile"])
+        self.load_profile_button.configure(text=t["load_profile"])
+        self.delete_profile_button.configure(text=t["delete_profile"])
 
     def _apply_theme(self) -> None:
         mode = self.theme_var.get()
@@ -121,6 +146,49 @@ class CompanionApp:
         self.style.configure("TButton", padding=(12, 7))
         self.style.configure("TCombobox", fieldbackground=field, background=field, foreground=fg)
         self.style.map("TCombobox", fieldbackground=[("readonly", field)])
+
+    def _refresh_profiles(self) -> None:
+        names = sorted(self.profile_store.load(), key=str.casefold)
+        self.profile_box.configure(values=names)
+        if self.profile_box.get() not in names:
+            self.profile_box.set(names[0] if names else "")
+
+    def _save_profile(self) -> None:
+        try:
+            name = self.profile_name_var.get()
+            self.profile_store.save(name, self._current_settings())
+            self._refresh_profiles()
+            self.profile_box.set(name.strip())
+            messagebox.showinfo(self.root.title(), TEXT[self.language_var.get()]["profile_saved"])
+        except ValueError as exc:
+            messagebox.showerror(self.root.title(), str(exc))
+
+    def _load_profile(self) -> None:
+        name = self.profile_box.get()
+        profile = self.profile_store.load().get(name)
+        if profile is None:
+            return
+        self.theme_var.set(profile["theme"])
+        self.language_var.set(profile["language"])
+        self.compact_var.set(profile["compact_mode"])
+        self.notifications_var.set(profile["notifications"])
+        self._apply_theme()
+        self._translate()
+        self.settings = self.store.save(profile)
+        messagebox.showinfo(self.root.title(), TEXT[self.language_var.get()]["profile_loaded"])
+
+    def _delete_profile(self) -> None:
+        name = self.profile_box.get()
+        if not name:
+            return
+        if not messagebox.askyesno(self.root.title(), "Delete profile '" + name + "'?"):
+            return
+        try:
+            self.profile_store.delete(name)
+            self._refresh_profiles()
+            messagebox.showinfo(self.root.title(), TEXT[self.language_var.get()]["profile_deleted"])
+        except (ValueError, KeyError) as exc:
+            messagebox.showerror(self.root.title(), str(exc))
 
     def _current_settings(self) -> dict[str, Any]:
         return {
