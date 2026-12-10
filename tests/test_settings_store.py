@@ -26,6 +26,10 @@ class SettingsStoreTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.store.save({**DEFAULT_SETTINGS, "theme": "neon"})
 
+    def test_unhashable_theme_is_rejected(self):
+        with self.assertRaises(ValueError):
+            self.store.validate({**DEFAULT_SETTINGS, "theme": []})
+
     def test_invalid_boolean_is_rejected(self):
         with self.assertRaises(ValueError):
             self.store.validate({**DEFAULT_SETTINGS, "compact_mode": "yes"})
