@@ -12,9 +12,9 @@ This is a standalone project. It does not connect to the internet, require an ac
 - Theme preference (System, Light, Dark).
 - Language preference (English, Arabic).
 - Compact layout and desktop notification preference toggles.
-- Reset to defaults.
+- Save, load, and delete named local preference profiles.\n- Reset to defaults.
 - Import/export settings as JSON.
-- Automated unit tests for settings validation and persistence.
+- Automated unit tests for settings validation, persistence, and profile management.
 
 ## Requirements
 
