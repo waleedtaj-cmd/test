@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from .settings_store import DEFAULT_SETTINGS, SettingsStore
+from .settings_store import SettingsStore
 
 
 class ProfileStore:
@@ -19,7 +19,7 @@ class ProfileStore:
         if not isinstance(name, str):
             raise ValueError("Profile name must be text")
         clean = name.strip()
-        if not clean or len(clean) > 32 or not re.fullmatch(r"[\\w .-]+", clean, re.UNICODE):
+        if not clean or len(clean) > 32 or not re.fullmatch(r"[\w .-]+", clean, re.UNICODE):
             raise ValueError("Use 1–32 letters, numbers, spaces, dots, dashes, or underscores")
         return clean
 
