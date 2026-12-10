@@ -16,6 +16,9 @@ on:
       - "requirements-build.txt"
       - ".github/workflows/windows-build.yml"
 
+permissions:
+  contents: write
+
 jobs:
   build-windows:
     runs-on: windows-latest
@@ -25,13 +28,17 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install build dependency
-        run: python -m pip install --upgrade pyinstaller
+        run: python -m pip install --upgrade -r requirements-build.txt
       - name: Build standalone executable
         run: python -m PyInstaller --noconfirm --clean --windowed --onefile --name RRLocalCompanion --paths . launcher.py
-      - name: Upload executable
-        uses: actions/upload-artifact@v4
+      - name: Publish executable as a GitHub Release asset
+        if: github.event_name == 'push'
+        uses: softprops/action-gh-release@v2
         with:
-          name: RRLocalCompanion-Windows
-          path: dist/RRLocalCompanion.exe
-          if-no-files-found: error
-          retention-days: 7
+          tag_name: local-companion-build
+          name: Local Companion Windows Build
+          target_commitish: feature/local-desktop-companion
+          prerelease: true
+          make_latest: false
+          overwrite_files: true
+          files: dist/RRLocalCompanion.exe
