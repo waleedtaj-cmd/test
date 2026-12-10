@@ -5,7 +5,7 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 from typing import Any
 
-from .settings_store import DEFAULT_SETTINGS, SettingsStore
+from .settings_store import SettingsStore
 from .profile_store import ProfileStore
 
 TEXT = {
