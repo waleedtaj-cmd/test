@@ -1,0 +1,33 @@
+2026-12-05T18:02:20Z pid=11024 uptime_ms=25477031 Trainer started; shutdown/crash recording active
+2026-12-05T18:02:48Z pid=11024 uptime_ms=25505078 Game closed.
+2026-12-05T18:02:48Z pid=11024 uptime_ms=25505078 Window message loop ended
+2026-12-05T18:03:14Z pid=5608 uptime_ms=25530812 Trainer started; shutdown/crash recording active
+2026-12-05T18:10:48Z pid=5608 uptime_ms=25984734 Game closed.
+2026-12-05T18:10:48Z pid=5608 uptime_ms=25984734 Window message loop ended
+2026-12-05T18:33:11Z pid=6236 uptime_ms=27328500 Trainer started; shutdown/crash recording active
+2026-12-05T18:34:35Z pid=6236 uptime_ms=27411906 Game closed.
+2026-12-05T18:34:35Z pid=6236 uptime_ms=27411906 Window message loop ended
+2026-12-05T20:25:40Z pid=16824 uptime_ms=34077046 Trainer started; shutdown/crash recording active
+2026-12-05T20:25:54Z pid=16824 uptime_ms=34090828 Game closed.
+2026-12-05T20:25:54Z pid=16824 uptime_ms=34090828 Window message loop ended
+2026-12-06T02:47:59Z pid=15616 uptime_ms=3508734 Trainer started; shutdown/crash recording active
+2026-12-06T06:46:56Z pid=15616 uptime_ms=17846203 Game closed.
+2026-12-06T06:46:56Z pid=15616 uptime_ms=17846203 Window message loop ended
+2026-12-06T19:02:12Z pid=14064 uptime_ms=5092031 Trainer started; shutdown/crash recording active
+2026-12-06T19:08:13Z pid=14064 uptime_ms=5453515 Game closed.
+2026-12-06T19:08:13Z pid=14064 uptime_ms=5453515 Window message loop ended
+2026-12-07T05:29:47Z pid=16224 uptime_ms=2780765 Trainer started; shutdown/crash recording active
+2026-12-07T08:07:35Z pid=16224 uptime_ms=12249296 Game closed.
+2026-12-07T08:07:35Z pid=16224 uptime_ms=12249296 Window message loop ended
+2026-12-07T08:11:59Z pid=11300 uptime_ms=12512812 Trainer started; shutdown/crash recording active
+2026-12-07T08:18:38Z pid=11300 uptime_ms=12912093 Game closed.
+2026-12-07T08:18:38Z pid=11300 uptime_ms=12912093 Window message loop ended
+2026-12-07T08:18:57Z pid=14140 uptime_ms=12930937 Trainer started; shutdown/crash recording active
+2026-12-07T08:22:18Z pid=14140 uptime_ms=13131968 Game closed.
+2026-12-07T08:22:18Z pid=14140 uptime_ms=13131968 Window message loop ended
+2026-12-07T08:27:55Z pid=13232 uptime_ms=13469578 Trainer started; shutdown/crash recording active
+2026-12-07T09:14:12Z pid=13232 uptime_ms=16246484 Game closed.
+2026-12-07T09:14:12Z pid=13232 uptime_ms=16246484 Window message loop ended
+2026-12-07T09:14:53Z pid=14564 uptime_ms=16287437 Trainer started; shutdown/crash recording active
+2026-12-07T10:43:45Z pid=14564 uptime_ms=21619296 Game closed.
+2026-12-07T10:43:45Z pid=14564 uptime_ms=21619296 Window message loop ended

@@ -1,0 +1,4 @@
+25477031 init F1=1 INSERT=1 END=1 llhook=1 rawinput=1
+25504968 target process lost - clearing anchors and re-attaching
+25504968 re-attached to pid 16628
+25505046 target process lost - clearing anchors and re-attaching
