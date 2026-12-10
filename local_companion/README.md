@@ -38,7 +38,7 @@ python -m local_companion
 
 ## Build a Windows executable
 
-The Windows Build workflow creates `RRLocalCompanion.exe` on pull requests and pushes to the project branch. Open the workflow run in GitHub Actions and download the `RRLocalCompanion-Windows` artifact. The artifact is retained for 7 days.
+The Windows Build workflow creates `RRLocalCompanion.exe` on pull requests and pushes to the project branch. On pushes, the executable is published as an asset in the **Local Companion Windows Build** pre-release (`local-companion-build`), avoiding GitHub Actions artifact storage quotas. Pull-request runs only verify that the executable builds.
 
 To build locally on Windows:
 
